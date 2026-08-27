@@ -1,0 +1,216 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>여행의 계절 | 전국 여행 추천</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nanum+Myeongjo:wght@400;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--ink:#29304a;--cream:#fffaf3;--muted:#74738b;--mint:#c9dfd0;--orange:#ff6548;--line:#e7ded6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font-family:Pretendard,Arial,sans-serif}
+.topbar{height:76px;padding:0 5.7vw;display:flex;align-items:center;justify-content:space-between;background:#fffdf9}
+.brand{color:var(--ink);font:800 23px 'Nanum Myeongjo',serif;text-decoration:none;letter-spacing:-1.5px}
+.brand span{color:var(--orange)}
+nav{display:flex;gap:36px;margin-left:75px}
+nav a{color:#49554c;font-size:14px;text-decoration:none}
+.login{border:0;background:transparent;color:var(--ink);font:600 13px inherit}
+.login span{color:var(--orange);font-size:17px;margin-left:4px}
+.hero{height:650px;display:grid;grid-template-columns:46% 54%;position:relative;background:linear-gradient(120deg,#fff1c7 0%,#ffd2c4 48%,#f5d5d3 100%);overflow:hidden}
+.hero-copy{padding:94px 0 0 12.4vw}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#62806b;margin:0 0 17px}
+.hero h1,.section-heading h2,.festival-content h2,.guide h2{font:400 clamp(48px,5.1vw,77px)/1.1 'Nanum Myeongjo',serif;letter-spacing:-5px;margin:0}
+.hero h1 em,.festival-content h2 em{font-family:'DM Serif Display','Nanum Myeongjo',serif;font-weight:400}
+.intro{font-size:15px;line-height:1.7;color:#4d5d52;margin:28px 0}
+.primary-btn,.outline-btn{display:inline-flex;align-items:center;gap:28px;padding:15px 18px 15px 20px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.primary-btn span{font-size:17px}
+.hero-stats{display:flex;gap:31px;margin-top:65px}
+.hero-stats div{display:grid;gap:4px}
+.hero-stats strong{font:700 25px 'DM Serif Display',serif}
+.hero-stats span{font-size:10px;color:#79867d}
+.hero-photo{background:linear-gradient(90deg,rgba(35,40,78,.08),rgba(35,40,78,.32)),url('https://www.korea.net/upload/content/editImage/Gyeongpo_beach_0709_L1.jpg') center/cover}
+.photo-label{height:100%;padding:45px 3.8vw;display:flex;flex-direction:column;align-items:flex-end;color:white}
+.photo-label span,.photo-label i{font-size:10px;letter-spacing:1.5px}
+.photo-label b{font:400 36px/1 'DM Serif Display',serif;text-align:right;margin-top:auto}
+.photo-label i{font-style:normal;margin-top:auto;opacity:.85}
+.season-dots{position:absolute;right:4%;bottom:37px;display:flex;gap:18px}
+.season-dots button{border:0;padding:0;background:none;color:white;font:11px Pretendard;opacity:.55}
+.season-dots button.active{opacity:1}
+.season-dots span{margin-left:5px}
+.finder{padding:115px 12.4vw 105px}
+.section-heading h2{font-size:43px;letter-spacing:-3px}
+.section-heading>p:last-child{color:var(--muted);font-size:14px;margin:14px 0 34px}
+.filter-row{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0;display:flex;align-items:center;gap:40px}
+.filter-group{display:flex;gap:23px;align-items:center}
+.filter-group label{font-weight:700;font-size:13px;white-space:nowrap}
+.chips{display:flex;gap:7px}
+.chip{background:transparent;border:1px solid #d3d8d1;padding:8px 13px;border-radius:20px;color:#788078;font:12px Pretendard}
+.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.search-btn{border:0;background:var(--orange);color:#fff;width:38px;height:38px;border-radius:50%;font-size:25px;margin-left:auto}
+.recommend-head{margin:35px 0 18px;display:flex;justify-content:space-between;font-size:13px}
+.mint-dot{display:inline-block;background:#8fb7a1;width:7px;height:7px;border-radius:100%;margin-right:7px}
+.recommend-head strong{color:var(--orange)}
+.text-btn{background:none;border:0;font:600 12px Pretendard;color:#59655c}
+.text-btn span{color:var(--orange);font-size:15px}
+.destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.destination-card{min-width:0}
+.destination-image{height:244px;background-size:cover;background-position:center;position:relative}
+.destination-image .badge{background:rgba(255,255,255,.9);position:absolute;left:12px;top:12px;padding:5px 8px;font-size:10px;font-weight:700}
+.destination-card h3{font:700 16px 'Nanum Myeongjo',serif;margin:14px 0 6px;letter-spacing:-1px}
+.destination-card p{margin:0;color:#788078;font-size:11px}
+.destination-card p b{color:var(--orange);font-weight:500}
+.more-btn{display:block;margin:42px auto 0;border:1px solid var(--ink);background:transparent;padding:13px 25px;font:600 12px Pretendard}
+.more-btn span{margin-left:16px}
+.festival-section{display:grid;grid-template-columns:50% 50%;background:linear-gradient(135deg,#5c539c,#f26a65);color:#fff;min-height:650px}
+.festival-photo{background:linear-gradient(90deg,rgba(20,48,34,.08),rgba(20,48,34,.22)),url('https://images.unsplash.com/photo-1518156677180-95a2893f3499?auto=format&fit=crop&w=1400&q=85') center/cover;min-height:450px;position:relative}
+.festival-tag{position:absolute;top:35px;left:5.7vw;font-size:10px;letter-spacing:1.5px;line-height:1.7}
+.festival-tag strong{font:400 33px 'DM Serif Display',serif;letter-spacing:0}
+.festival-content{padding:90px 10vw 60px 7vw}
+.festival-content .eyebrow{color:#9dbba6}
+.festival-content h2{font-size:47px;letter-spacing:-3px}
+.festival-content>p:not(.eyebrow){font-size:13px;line-height:1.8;color:#bfd0c3;margin:21px 0 30px}
+.festival-list{border-top:1px solid rgba(255,255,255,.35)}
+.festival-list article{position:relative;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.festival-list .date{color:#bed4c5;font-size:10px}
+.festival-list h3{font:400 18px 'Nanum Myeongjo',serif;margin:5px 0}
+.festival-list p{font-size:11px;color:#bed0c1;margin:0}
+.festival-list a{position:absolute;right:0;top:45%;color:white;text-decoration:none;font-size:11px}
+.outline-btn{margin-top:27px;background:transparent;border:1px solid rgba(255,255,255,.8);padding:12px 17px;font-size:11px}
+.guide{padding:115px 12.4vw;display:grid;grid-template-columns:38% 62%;align-items:start}
+.guide h2{font-size:45px;letter-spacing:-3px}
+.guide-title>p:last-child{font-size:13px;line-height:1.7;color:#718076}
+.route-card{border:1px solid #d5ddd3;background:white;padding:28px 31px;box-shadow:12px 14px 0 #e2ebe0}
+.route-inputs{display:grid;grid-template-columns:1fr 34px 1fr;align-items:end}
+.route-inputs label{display:block;font-size:10px;color:#849088;margin-bottom:8px}
+.route-inputs button{border:0;border-bottom:1px solid var(--ink);background:transparent;width:100%;padding:0 0 10px;text-align:left;font:700 19px 'Nanum Myeongjo',serif}
+.route-inputs button span{float:right;color:var(--orange)}
+.route-line{text-align:center;margin-bottom:9px;color:var(--orange)}
+.route-search{width:100%;border:0;background:var(--orange);padding:13px;color:#fff;margin:23px 0;font:700 12px Pretendard;text-align:left}
+.route-search span{float:right;font-size:17px}
+.transport-tabs{display:flex;border-bottom:1px solid var(--line);gap:23px}
+.transport-tabs button{border:0;background:none;padding:9px 1px 11px;font:600 12px Pretendard;color:#7c877e}
+.transport-tabs button.active{color:var(--ink);border-bottom:2px solid var(--orange)}
+.route-details{display:grid;grid-template-columns:repeat(3,1fr);padding-top:22px}
+.route-details div{border-right:1px solid var(--line);padding:0 18px}
+.route-details div:first-child{padding-left:0}
+.route-details div:last-child{border:0}
+.route-details span{display:block;color:#839087;font-size:10px;margin-bottom:6px}
+.route-details strong{font:700 15px 'Nanum Myeongjo',serif}
+.route-details small{display:block;color:#859087;font-size:10px;margin-top:5px}
+footer{padding:38px 12.4vw;background:#eceee9;display:flex;align-items:center;gap:38px}
+footer p,footer span{font-size:11px;color:#778176}
+footer span{margin-left:auto}
+@media(max-width:800px){.topbar{padding:0 24px}
+nav{display:none}
+.hero{height:auto;grid-template-columns:1fr}
+.hero-copy{padding:65px 25px}
+.hero-photo{height:320px}
+.season-dots{bottom:15px}
+.finder,.guide{padding:70px 25px}
+.filter-row{display:block}
+.filter-group{margin:13px 0}
+.filter-row{position:relative}
+.search-btn{position:absolute;right:0;bottom:15px}
+.destination-grid{grid-template-columns:repeat(2,1fr)}
+.destination-image{height:180px}
+.festival-section{grid-template-columns:1fr}
+.festival-content{padding:60px 25px}
+.guide{grid-template-columns:1fr;gap:40px}
+.route-card{padding:22px}
+.festival-list a{display:none}
+footer{padding:30px 25px;display:block}
+footer p{margin:16px 0}
+footer span{display:block}
+}
+
+
+
+.header-actions{display:flex;align-items:center;gap:17px}.lang-switch{width:34px;height:27px;border:1px solid #ded8d4;border-radius:15px;background:#fff;font:700 10px Pretendard;color:var(--orange)}.guide{background:linear-gradient(105deg,#fffaf3 50%,#fff0b9)}.route-card{box-shadow:12px 14px 0 #ffddab}@media(max-width:800px){.header-actions{gap:9px}.login{font-size:11px}}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="여행의 계절 홈">여행의 계절<span>.</span></a>
+    <nav><a href="#recommend" data-t="navTravel">여행 추천</a><a href="#festival" data-t="navFestival">계절 축제</a><a href="#guide" data-t="navGuide">이동 가이드</a></nav>
+    <div class="header-actions"><button class="lang-switch" id="langSwitch" aria-label="언어 전환">EN</button><button class="login" data-t="archive">내 여행 보관함 <span>↗</span></button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-t="heroEyebrow">사계절 국내 여행 가이드</p>
+        <h1 id="heroTitle">지금, 가장<br><em>좋은 곳</em>으로.</h1>
+        <p class="intro" id="heroIntro">계절의 아름다움이 가장 짙은 순간을 찾아<br>당신의 다음 주말을 제안합니다.</p>
+        <a class="primary-btn" href="#recommend" data-t="findTrip">여행지 찾아보기 <span>↓</span></a>
+        <div class="hero-stats"><div><strong>116</strong><span>추천 여행지</span></div><div><strong>4</strong><span>사계절 테마</span></div><div><strong>365</strong><span>오늘의 여행</span></div></div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="강릉 경포해변의 여름 풍경">
+        <div class="photo-label"><span data-t="photoDate">8월 27일 목요일</span><b data-t="photoTitle">한국의<br>늦여름</b><i data-t="scroll">아래로 여행 보기 ↓</i></div>
+      </div>
+      <div class="season-dots" aria-label="계절 선택"><button class="active" data-season="여름">01 <span>여름</span></button><button data-season="가을">02 <span>가을</span></button><button data-season="겨울">03 <span>겨울</span></button><button data-season="봄">04 <span>봄</span></button></div>
+    </section>
+
+    <section class="finder" id="recommend">
+      <div class="section-heading"><p class="eyebrow" data-t="findEyebrow">내게 맞는 여행 찾기</p><h2 data-t="findTitle">어디로 떠나볼까요?</h2><p data-t="findDesc">좋아하는 계절과 여행 스타일을 골라보세요.</p></div>
+      <div class="filter-row">
+        <div class="filter-group"><label>계절</label><div class="chips" id="seasonFilters"><button class="chip active" data-filter="전체">전체</button><button class="chip" data-filter="봄">봄</button><button class="chip" data-filter="여름">여름</button><button class="chip" data-filter="가을">가을</button><button class="chip" data-filter="겨울">겨울</button></div></div>
+        <div class="filter-group"><label>여행 스타일</label><div class="chips"><button class="chip active">자연 속 휴식</button><button class="chip">맛있는 여행</button><button class="chip">액티비티</button></div></div>
+        <button class="search-btn" aria-label="여행지 검색">⌕</button>
+      </div>
+
+      <div class="recommend-head"><div><span class="mint-dot"></span> <span data-t="goodNow">지금 떠나기 좋은 곳</span> <strong id="resultCount">8</strong></div><button class="text-btn" data-t="map">지도에서 보기 <span>↗</span></button></div>
+      <div class="destination-grid" id="destinationGrid"></div>
+      <button class="more-btn">더 많은 여행지 보기 <span>↓</span></button>
+    </section>
+
+    <section class="festival-section" id="festival">
+      <div class="festival-photo"><div class="festival-tag">SEPTEMBER<br><strong>2026</strong></div></div>
+      <div class="festival-content"><p class="eyebrow" data-t="festivalEyebrow">이 계절의 추천</p><h2 id="festivalTitle">계절이 가장<br><em>찬란한 축제</em></h2><p id="festivalDesc">여행지에서만 만날 수 있는<br>특별한 하루를 놓치지 마세요.</p><div class="festival-list">
+        <article><span class="date">09.19 — 10.11</span><h3>평창 효석문화제</h3><p>강원 평창군 · 메밀꽃밭의 하얀 물결</p><a href="#guide">자세히 보기 →</a></article>
+        <article><span class="date">09.26 — 10.05</span><h3>진주 남강유등축제</h3><p>경남 진주시 · 남강을 수놓는 빛의 향연</p><a href="#guide">자세히 보기 →</a></article>
+      </div><button class="outline-btn">이 달의 모든 축제 <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="guide" id="guide">
+      <div class="guide-title"><p class="eyebrow" data-t="guideEyebrow">똑똑한 이동 가이드</p><h2 id="guideTitle">가는 길까지<br>가볍게.</h2><p id="guideDesc">출발지와 목적지를 고르면<br>가장 알맞은 이동 방법을 알려드려요.</p></div>
+      <div class="route-card"><div class="route-inputs"><div><label>출발지</label><button>서울 <span>⌄</span></button></div><span class="route-line">→</span><div><label>목적지</label><button>강릉 <span>⌄</span></button></div></div><button class="route-search">경로 찾기 <span>→</span></button>
+        <div class="transport-tabs"><button class="active" data-mode="train">🚆 &nbsp;기차</button><button data-mode="bus">🚌 &nbsp;고속버스</button><button data-mode="car">🚗 &nbsp;자가용</button></div>
+        <div class="route-details" id="routeDetails"></div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home">여행의 계절<span>.</span></a><p>좋은 여행은, 좋은 계절에 시작됩니다.</p><span>© 2026 여행의 계절</span></footer>
+  <script>
+const places = [
+  {season:'여름',name:'강릉 안목해변',area:'강원 강릉시',tag:'바다 · 카페',img:'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=700&q=80'},
+  {season:'여름',name:'제주 협재해변',area:'제주 제주시',tag:'에메랄드빛 휴식',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80'},
+  {season:'가을',name:'정선 민둥산',area:'강원 정선군',tag:'억새 · 트레킹',img:'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=80'},
+  {season:'가을',name:'전주 한옥마을',area:'전북 전주시',tag:'한옥 · 미식',img:'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=700&q=80'},
+  {season:'겨울',name:'평창 대관령',area:'강원 평창군',tag:'설경 · 목장',img:'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=700&q=80'},
+  {season:'겨울',name:'부산 해운대',area:'부산 해운대구',tag:'겨울 바다',img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80'},
+  {season:'봄',name:'구례 산수유마을',area:'전남 구례군',tag:'꽃길 · 산책',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=80'},
+  {season:'봄',name:'경주 보문호',area:'경북 경주시',tag:'벚꽃 · 호수',img:'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=700&q=80'}
+];
+const routes={train:[['예상 소요 시간','약 2시간','KTX-이음 기준'],['1인 편도 비용','약 27,600원','일반실 기준'],['추천 포인트','도심 접근성','강릉역 → 시내버스']],bus:[['예상 소요 시간','약 2시간 40분','서울고속버스터미널 기준'],['1인 편도 비용','약 20,000원','우등 기준'],['추천 포인트','합리적인 비용','강릉고속버스터미널 도착']],car:[['예상 소요 시간','약 2시간 50분','교통 상황에 따라 변동'],['예상 유류·통행료','약 38,000원','왕복 / 중형 승용차 기준'],['추천 포인트','자유로운 동선','해안도로 드라이브'] ]};
+const grid=document.querySelector('#destinationGrid');
+function render(filter='전체'){const list=filter==='전체'?places:places.filter(p=>p.season===filter);grid.innerHTML=list.slice(0,4).map(p=>`<article class="destination-card"><div class="destination-image" style="background-image:url('${p.img}')"><span class="badge">${p.season} 추천</span></div><h3>${p.name}</h3><p>${p.area} <b>· ${p.tag}</b></p></article>`).join('');document.querySelector('#resultCount').textContent=list.length}
+document.querySelectorAll('#seasonFilters .chip').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('#seasonFilters .active').classList.remove('active');btn.classList.add('active');render(btn.dataset.filter)}));
+document.querySelectorAll('.season-dots button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.season-dots .active').classList.remove('active');btn.classList.add('active');const matching=[...document.querySelectorAll('#seasonFilters .chip')].find(el=>el.dataset.filter===btn.dataset.season);matching.click();document.querySelector('#recommend').scrollIntoView()}));
+function renderRoute(mode='train'){document.querySelector('#routeDetails').innerHTML=routes[mode].map(item=>`<div><span>${item[0]}</span><strong>${item[1]}</strong><small>${item[2]}</small></div>`).join('')}
+document.querySelectorAll('.transport-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.transport-tabs .active').classList.remove('active');btn.classList.add('active');renderRoute(btn.dataset.mode)}));
+const words={
+  ko:{navTravel:'여행 추천',navFestival:'계절 축제',navGuide:'이동 가이드',archive:'내 여행 보관함 <span>↗</span>',findTrip:'여행지 찾아보기 <span>↓</span>',findTitle:'어디로 떠나볼까요?',findDesc:'좋아하는 계절과 여행 스타일을 골라보세요.',goodNow:'지금 떠나기 좋은 곳',map:'지도에서 보기 <span>↗</span>',heroEyebrow:'사계절 국내 여행 가이드',findEyebrow:'내게 맞는 여행 찾기',festivalEyebrow:'이 계절의 추천',guideEyebrow:'똑똑한 이동 가이드',photoDate:'8월 27일 목요일',photoTitle:'한국의<br>늦여름',scroll:'아래로 여행 보기 ↓',heroTitle:'지금, 가장<br><em>좋은 곳</em>으로.',heroIntro:'계절의 아름다움이 가장 짙은 순간을 찾아<br>당신의 다음 주말을 제안합니다.',festivalTitle:'계절이 가장<br><em>찬란한 축제</em>',festivalDesc:'여행지에서만 만날 수 있는<br>특별한 하루를 놓치지 마세요.',guideTitle:'가는 길까지<br>가볍게.',guideDesc:'출발지와 목적지를 고르면<br>가장 알맞은 이동 방법을 알려드려요.'},
+  en:{navTravel:'Destinations',navFestival:'Festivals',navGuide:'Getting around',archive:'My trip collection <span>↗</span>',findTrip:'Find a destination <span>↓</span>',findTitle:'Where would you like to go?',findDesc:'Choose a season and travel style you love.',goodNow:'Great places to visit now',map:'View on map <span>↗</span>',heroEyebrow:'SEASONAL KOREA TRAVEL GUIDE',findEyebrow:'FIND YOUR WAY',festivalEyebrow:"SEASON'S HIGHLIGHT",guideEyebrow:'SMART TRAVEL GUIDE',photoDate:'AUG 27, THU',photoTitle:'Late Summer<br>in Korea',scroll:'scroll to explore ↓',heroTitle:'Go where<br><em>the moment shines.</em>',heroIntro:'Find Korea at its most beautiful,<br>and make your next weekend memorable.',festivalTitle:'Festivals at their<br><em>brightest moment</em>',festivalDesc:'Do not miss a memorable day<br>that only a destination can offer.',guideTitle:'The journey there,<br>made easy.',guideDesc:'Choose a departure and destination<br>for the best way to get there.'}
+};
+let language='ko';
+document.querySelector('#langSwitch').addEventListener('click',()=>{language=language==='ko'?'en':'ko';document.documentElement.lang=language;const t=words[language];document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t[el.dataset.t]);['heroTitle','heroIntro','festivalTitle','festivalDesc','guideTitle','guideDesc'].forEach(id=>document.querySelector('#'+id).innerHTML=t[id]);document.querySelector('#langSwitch').textContent=language==='ko'?'EN':'KO'});
+render();renderRoute();
+
+  </script>
+</body>
+</html>
